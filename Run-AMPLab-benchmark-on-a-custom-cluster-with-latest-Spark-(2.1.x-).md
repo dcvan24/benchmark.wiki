@@ -1,1 +1,1 @@
-abc
+# Adapt to Spark SQL
