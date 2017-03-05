@@ -11,7 +11,7 @@ $HIVE_HOME/bin/hive -e "CREATE EXTERNAL TABLE rankings (pageURL STRING, pageRank
 
 Alternatively, you can start a [Thrift JDBC/ODBC server](http://spark.apache.org/docs/latest/sql-programming-guide.html#running-the-thrift-jdbcodbc-server) and use `beeline` command (`$SPARK_HOME/bin/beeline`) to create tables via JDBC. These two approaches work fine for loading data, but the latter is more suitable for running the benchmark at scale.
 
-## 2. How to maintain Hive `metastore/` on MySQL?
+## 2. How to maintain Hive "metastore/" on MySQL?
 
 By default Hive uses Derby to store metadata of its tables and the metadata will be stored in `metastore/` in the directory you run the `prepare_benchmark.sh' script for the first time. As a consequence, when you run queries elsewhere, you will run into exceptions due to missing tables, as the metadata is stored in the directory you load data initially and Derby only searches in current directory and cannot find it.  
 
@@ -25,7 +25,7 @@ To avoid this issue, we can use MySQL to maintain Hive metastore. [This article]
   You can use the wildcard `%` to represent the global.
 * `mysql-connector-java.jar` needs to be added to Spark's classpath, otherwise Spark won't be able to find the MySQL JDBC driver. Spark's classpath is set as `$SPARK_CLASSPATH` in `$SPARK_HOME/conf/spark-env.sh`
 
-## 3. Why does `spark-sql` only use one executor to run queries? How to run queries using multiple executors?
+## 3. Why does "spark-sql" only use one executor to run queries? How to run queries using multiple executors?
 
 The `spark-sql` is provided for test and debugging rather than production use, and it is limited to using a single executor to run queries. To use multiple executors, it is necessary to run a [Thrift JDBC/ODBC server](http://spark.apache.org/docs/latest/sql-programming-guide.html#running-the-thrift-jdbcodbc-server) and submit queries to it using `beeline`. Spark 2.1.x comes with scripts for starting/stopping the Thrift server in `$SPARK_HOME/sbin`. [This article](https://developer.ibm.com/hadoop/2016/08/22/how-to-run-queries-on-spark-sql-using-jdbc-via-thrift-server/) elaborates on how to configure a Thrift server. The line below shows an example of starting a Thrift server. 
 
@@ -50,11 +50,11 @@ $SPARK_HOME/bin/beeline -u "jdbc:hive2://<thrift-server-ip>:<thrift-server-port>
 
 Note that you need to specify the username with the `-n` option. It is usually the same username for running queries. It won't prompt for password if the Thrift server is not configured with authentication. Without the `-n` option, the `spark-warehouse` will be created on HDFS on behalf of an `anonymous` user but the files inside belong to the user that actually runs queries. As a consequence, it will result in permission issues on HDFS.
 
-## 4. How to place `spark-warehouse` on HDFS? 
+## 4. How to place "spark-warehouse" on HDFS? 
 
 By default, Spark will create a directory named `spark-warehouse` in current directory where you submit queries, which holds cached data for the submitted queries. The problem is that the directory is created on the local filesystem not shared with other slaves in the cluster. As a consequence, slaves may raise exceptions due to failing to find some cached files. To address this issue, we should place this directory on a shared filesystem that is accessible by all the slaves and HDFS is an ideal selection. 
 
 According to [JIRA(SPARK-15034)](https://issues.apache.org/jira/browse/SPARK-15034), we can control the placement of `spark-warehouse` by modifying the value of `spark.sql.warehouse.dir` in `$SPARK_HOME/conf/spark-defaults.conf` since Spark 2.0. **However, it does not work in Spark 2.1.0. We still need to use `hive.metastore.warehouse.dir` instead, which is claimed as deprecated.** 
 
-## 5. `java.io.IOException: Filesystem closed` occurs with `spark-warehouse` on HDFS 
+## 5. "java.io.IOException: Filesystem closed" occurs when "spark-warehouse" on HDFS 
 [This post](http://stackoverflow.com/questions/17421218/multiples-hadoop-filesystem-instances) solves the problem by setting `fs.hdfs.impl.disable.cache` as `true` in `$SPARK_HOME/conf/hdfs-site.xml`, although I do not understand the magic behind.
