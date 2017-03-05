@@ -75,5 +75,5 @@ As a result, SQL will use `SUBSTR(sourceIP, 1, 8)` as the name for the first col
 To solve the problem, we can simply give a name without commas to the column of `SUBSTR(sourceIP, 1, 8)`. For example, 
 
 ```sql
-CREATE TABLE result_cached AS SELECT SUBSTR(sourceIP, 1, 8) AS A, SUM(adRevenue) FROM uservisits_cached GROUP BY SUBSTR(sourceIP, 1, 8);
+CREATE TABLE result_cached AS SELECT SUBSTR(sourceIP, 1, 8) **AS A**, SUM(adRevenue) FROM uservisits_cached GROUP BY SUBSTR(sourceIP, 1, 8);
 ```
