@@ -58,3 +58,22 @@ According to [JIRA(SPARK-15034)](https://issues.apache.org/jira/browse/SPARK-150
 
 ## 5. "java.io.IOException: Filesystem closed" occurs when "spark-warehouse" on HDFS 
 [This post](http://stackoverflow.com/questions/17421218/multiples-hadoop-filesystem-instances) solves the problem by setting `fs.hdfs.impl.disable.cache` as `true` in `$SPARK_HOME/conf/hdfs-site.xml`, although I do not understand the magic behind.
+
+## 6. "org.apache.hadoop.hive.serde2.SerDeException" when running aggregation workloads
+You may run into the error below when running aggregation workloads: 
+
+```Error: org.apache.spark.sql.AnalysisException: org.apache.hadoop.hive.ql.metadata.HiveException: java.lang.RuntimeException: MetaException(message:org.apache.hadoop.hive.serde2.SerDeException org.apache.hadoop.hive.serde2.lazy.LazySimpleSerDe: columns has 4 elements while columns.types has 2 elements!); (state=,code=0)``` 
+
+The root cause of this problem is that [Hive does cannot interpret commas in column names correctly (HIVE-6013)](https://issues.apache.org/jira/browse/HIVE-6013), but the aggregation workloads create tables for aggregation results and do not explicitly give names to the columns in the tables. By default, SQL will use whatever given in the `SELECT` clause as the column names. For example, below is the SQL query of workload 2a:
+
+```sql
+CREATE TABLE result_cached AS SELECT SUBSTR(sourceIP, 1, 8), SUM(adRevenue) FROM uservisits_cached GROUP BY SUBSTR(sourceIP, 1, 8);
+```
+
+As a result, SQL will use `SUBSTR(sourceIP, 1, 8)` as the name for the first column in table `result_cached`. However, Hive interprets the commas as delimiters and creates 3 columns instead of 1 (a total of 4 columns plus the column of `SUM(adRevenue)`), while there are only 2 columns available in the aggregation results. Consequentially, Hive mistakenly thinks there is a mismatch of columns in the query. 
+
+To solve the problem, we can simply give a name without commas to the column of `SUBSTR(sourceIP, 1, 8)`. For example, 
+
+```sql
+CREATE TABLE result_cached AS SELECT SUBSTR(sourceIP, 1, 8) AS A, SUM(adRevenue) FROM uservisits_cached GROUP BY SUBSTR(sourceIP, 1, 8);
+```
