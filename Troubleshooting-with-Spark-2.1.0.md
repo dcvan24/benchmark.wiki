@@ -56,7 +56,7 @@ By default, Spark will create a directory named `spark-warehouse` in current dir
 
 According to [JIRA(SPARK-15034)](https://issues.apache.org/jira/browse/SPARK-15034), we can control the placement of `spark-warehouse` by modifying the value of `spark.sql.warehouse.dir` in `$SPARK_HOME/conf/spark-defaults.conf` since Spark 2.0. **However, it does not work in Spark 2.1.0. We still need to use `hive.metastore.warehouse.dir` instead, which is claimed as deprecated.** 
 
-## 5. "java.io.IOException: Filesystem closed" occurs when "spark-warehouse" on HDFS 
+## 5. "java.io.IOException: Filesystem closed" when running queries with "spark-warehouse" on HDFS 
 [This post](http://stackoverflow.com/questions/17421218/multiples-hadoop-filesystem-instances) solves the problem by setting `fs.hdfs.impl.disable.cache` as `true` in `$SPARK_HOME/conf/hdfs-site.xml`, although I do not understand the magic behind.
 
 ## 6. "org.apache.hadoop.hive.serde2.SerDeException" when running aggregation workloads
