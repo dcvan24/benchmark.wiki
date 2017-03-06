@@ -9,7 +9,7 @@ You can still use the same script in `runner/prepare_benchmark.py` to download d
 $HIVE_HOME/bin/hive -e "CREATE EXTERNAL TABLE rankings (pageURL STRING, pageRank INT, avgDuration INT) ROW FORMAT DELIMITED FIELDS TERMINATED BY \",\" STORED AS TEXTFILE LOCATION \"/user/shark/benchmark/rankings\";"
 ```
 
-Alternatively, you can start a [Thrift JDBC/ODBC server](http://spark.apache.org/docs/latest/sql-programming-guide.html#running-the-thrift-jdbcodbc-server) and use `beeline` command (`$SPARK_HOME/bin/beeline`) to create tables via JDBC. These two approaches work fine for loading data, but the latter is more suitable for running the benchmark at scale.
+Alternatively, you can start a [Thrift JDBC/ODBC server](http://spark.apache.org/docs/latest/sql-programming-guide.html#running-the-thrift-jdbcodbc-server) and use `beeline` command (`$SPARK_HOME/bin/beeline`) to create tables via JDBC. 
 
 ## 2. How to maintain Hive "metastore/" on MySQL?
 
@@ -27,7 +27,13 @@ To avoid this issue, we can use MySQL to maintain Hive metastore. [This article]
 
 ## 3. Why does "spark-sql" only use one executor to run queries? How to run queries using multiple executors?
 
-The `spark-sql` is provided for test and debugging rather than production use, and it is limited to using a single executor to run queries. To use multiple executors, it is necessary to run a [Thrift JDBC/ODBC server](http://spark.apache.org/docs/latest/sql-programming-guide.html#running-the-thrift-jdbcodbc-server) and submit queries to it using `beeline`. Spark 2.1.x comes with scripts for starting/stopping the Thrift server in `$SPARK_HOME/sbin`. [This article](https://developer.ibm.com/hadoop/2016/08/22/how-to-run-queries-on-spark-sql-using-jdbc-via-thrift-server/) elaborates on how to configure a Thrift server. The line below shows an example of starting a Thrift server. 
+By default, `spark-sql` runs a single executor to run queries for debugging. To use multiple executors, you need to point `spark-sql` to a Spark cluster using `--master` option as below:
+
+```shell
+spark-sql --master <cluster-master URI that starts with spark://, yarn:// or mesos://> -e <queries>
+```
+
+As an alternative, you can run a [Thrift JDBC/ODBC server](http://spark.apache.org/docs/latest/sql-programming-guide.html#running-the-thrift-jdbcodbc-server) and submit queries to it using `beeline`. Spark 2.1.x comes with scripts for starting/stopping the Thrift server in `$SPARK_HOME/sbin`. [This article](https://developer.ibm.com/hadoop/2016/08/22/how-to-run-queries-on-spark-sql-using-jdbc-via-thrift-server/) elaborates on how to configure a Thrift server. The line below shows an example of starting a Thrift server. 
 
 To run experiments at scale, you need to start a [Thrift JDBC/ODBC server](http://spark.apache.org/docs/latest/sql-programming-guide.html#running-the-thrift-jdbcodbc-server) to enable running queries with multiple executors. The following line starts a Thrift server instance on a Spark cluster. [This article](https://developer.ibm.com/hadoop/2016/08/22/how-to-run-queries-on-spark-sql-using-jdbc-via-thrift-server/) gives more details about how to configure the Thrift server.
 
