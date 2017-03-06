@@ -30,7 +30,9 @@ To avoid this issue, we can use MySQL to maintain Hive metastore. [This article]
 By default, `spark-sql` runs a single executor to run queries for debugging. To use multiple executors, you need to point `spark-sql` to a Spark cluster using `--master` option as below:
 
 ```shell
-spark-sql --master <cluster-master URI that starts with spark://, yarn:// or mesos://> -e <queries>
+spark-sql \
+--master <cluster-master URI that starts with spark://, yarn:// or mesos://> \
+-e <queries>
 ```
 
 As an alternative, you can run a [Thrift JDBC/ODBC server](http://spark.apache.org/docs/latest/sql-programming-guide.html#running-the-thrift-jdbcodbc-server) and submit queries to it using `beeline`. Spark 2.1.x comes with scripts for starting/stopping the Thrift server in `$SPARK_HOME/sbin`. [This article](https://developer.ibm.com/hadoop/2016/08/22/how-to-run-queries-on-spark-sql-using-jdbc-via-thrift-server/) elaborates on how to configure a Thrift server. The line below shows an example of starting a Thrift server. 
