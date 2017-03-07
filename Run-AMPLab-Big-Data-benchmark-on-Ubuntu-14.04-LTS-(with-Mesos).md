@@ -213,7 +213,8 @@ mv mesos-1.1.0 mesos
 mkdir mesos/build
 cd mesos/build
 ../configure 
-# adjust number of cores as per your hardware to accelerate the compiling process (which takes a long time using a single core)
+# adjust number of cores as per your hardware to accelerate the 
+# compiling process (which takes a long time using a single core)
 make -j4
 make -j4 check
 make install
