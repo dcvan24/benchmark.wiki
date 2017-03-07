@@ -220,7 +220,34 @@ make -j4 check
 make install
 ```
 
-You may see test failures related to lack of Docker installation, which will not affect the use of Mesos to my experience.
+  You may see test failures related to lack of Docker installation, which will not affect the use of Mesos to my experience.
+
+* Start Mesos master (master only)
+```shell
+mkdir -p /var/lib/mesos/master
+$MESOS_HOME/build/bin/mesos-master.sh --ip=0.0.0.0 --work_dir=/var/lib/mesos/master
+```
+
+* Start Mesos agent (slaves only)
+```shell
+mkdir -p /var/lib/mesos/slave
+$MESOS_HOME/build/bin/mesos-agent.sh --master=spark0:5050 --work_dir=/var/lib/mesos/slave
+```
+
+* (Optional) For those who work with floating IPs
+If you are working on VMs spawned on OpenStack with floating IPs, you may have trouble binding to the floating IPs assigned by OpenStack. The workaround is to create virtual NICs on the VMs and advertise the floating IPs when starting master and slaves.
+
+```
+# assume the primary NIC is eth0
+# note: set netmask to 0.0.0.0 if the floating IP is public
+ifconfig eth0:0 <floating-ip-address> netmask 0.0.0.0
+
+# on master
+$MESOS_HOME/build/bin/mesos-master.sh --ip=0.0.0.0 --work_dir=/var/lib/mesos/master --advertise_ip=<floating-ip-address>
+
+# on slaves
+$MESOS_HOME/build/bin/mesos-agent.sh --master=spark0:5050 --work_dir=/var/lib/mesos/slave --advertise_ip=<floating-ip-address>
+```
 
 ## 4. Install Spark
 
