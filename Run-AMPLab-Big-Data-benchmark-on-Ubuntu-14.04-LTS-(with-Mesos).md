@@ -219,7 +219,7 @@ make -j4 check
 make install
 ```
 
-You may see test failures related to Docker installation, which will not affect the use of Mesos to my experience.
+You may see test failures related to lack of Docker installation, which will not affect the use of Mesos to my experience.
 
 ## 4. Install Spark
 
