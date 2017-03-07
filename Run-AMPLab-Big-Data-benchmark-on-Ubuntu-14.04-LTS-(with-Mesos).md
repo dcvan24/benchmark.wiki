@@ -1,6 +1,6 @@
 ## 0. Prepare Environment (all nodes)
 
-* Install dependencies using `apt-get`. 
+* Install dependencies using `apt-get`
 
 ```shell
 apt-get update
@@ -8,7 +8,7 @@ apt-get install -y openjdk-7-jdk
 apt-get install -y build-essential python-dev libcurl4-nss-dev libsasl2-dev libsasl2-modules maven libapr1-dev     libsvn-dev
 ```
 
-* Edit `/etc/hosts` to map hostnames and IP addresses of nodes in the cluster accordingly. Here we assume a cluster with 3 nodes named `spark0`, `spark1` and `spark2`.
+* Edit `/etc/hosts` to map hostnames and IP addresses of nodes in the cluster accordingly. Here we assume a cluster with 3 nodes named `spark0`, `spark1` and `spark2`
 
 ```shell
 cat >> /etc/hosts <<EOF
@@ -26,7 +26,7 @@ source ~/.bashrc
 
 ## 1. Install HDFS
 
-* Download and install Hadoop binary, and export `$HADOOP_HOME`. (all nodes)
+* Download and install Hadoop binary, and export `$HADOOP_HOME` (all nodes)
 
 ```shell
 wget http://apache.claz.org/hadoop/common/hadoop-2.7.3/hadoop-2.7.3.tar.gz -P /opt
@@ -67,7 +67,7 @@ export ASW_SECRET_ACCESS_KEY=[AWS-SECRET-ACCESS-KEY]
 EOF
 ```
 
-* Edit `$HADOOP_HOME/etc/hadoop/hdfs-site.xml` (master only). 
+* Edit `$HADOOP_HOME/etc/hadoop/hdfs-site.xml` (master only)
 ```shell
 cat > $HADOOP_HOME/etc/hadoop/hdfs-site.xml <<EOF
 <configuration>
@@ -112,7 +112,7 @@ for i in $(cat $HADOOP_HOME/etc/hadoop/slaves);do
 done
 ```
 
-* Format name node and start HDFS (master only).
+* Format name node and start HDFS (master only)
 ```shell
 $HADOOP_HOME/bin/hdfs namenode -format
 $HADOOP_HOME/sbin/start-dfs.sh
@@ -204,7 +204,7 @@ Note that if you do not use MySQL to store "metastore", by default Hive uses Der
 
 ## 3. Install Mesos (all nodes)
 
-* Download and install Mesos.
+* Download and install Mesos
 ```shell
 wget http://www.apache.org/dist/mesos/1.1.0/mesos-1.1.0.tar.gz -P /opt
 cd /opt
@@ -236,7 +236,7 @@ $MESOS_HOME/build/bin/mesos-agent.sh --master=spark0:5050 --work_dir=/var/lib/me
 
 * (Optional) For those who work with floating IPs
 
-If you are working on VMs spawned on OpenStack with floating IPs, you may have trouble binding to the floating IPs assigned by OpenStack. The workaround is to create virtual NICs on the VMs and advertise the floating IPs when starting master and slaves.
+If you are working on VMs on OpenStack, you may have trouble binding to the floating IPs assigned by OpenStack. The workaround is to create virtual NICs on the VMs and advertise the floating IPs when starting Mesos master and agents.
 
 ```shell
 # assume the primary NIC is eth0
