@@ -119,6 +119,90 @@ $HADOOP_HOME/sbin/start-dfs.sh
 ```
 
 ## 2. Install Hive
+
+* Download and install Hive binary, and export `$HIVE_HOME`(all nodes).
+```
+wget http://apache.claz.org/hive/hive-2.1.1/apache-hive-2.1.1-bin.tar.gz -P /opt
+cd /opt 
+tar zxvf apache-hive-2.1.1-bin.tar.gz
+mv apache-hive-2.1.1-bin.tar.gz hive
+echo 'export HIVE_HOME=/opt/hive' >> ~/.bashrc
+source ~/.bashrc
+```
+
+* Export `$HADOOP_HOME` in `$HIVE_HOME/conf/hive-env.sh` (master only).
+```shell
+echo `export HADOOP_HOME=/opt/hadoop`
+```
+
+* Install MySQL to store "metastore", which contains metadata of Hive tables. This step is **optional but highly recommended** (master only).
+```shell
+apt-get install -y mysql-server libmysql-java
+sed -i 's/127.0.0.1/0.0.0.0/g' /etc/mysql/my.cnf
+/etc/init.d/mysql restart
+```
+
+Then log into MySQL to set up the account and database for "metastore".
+```sql
+CREATE DATABASE metastore;
+USE metastore;
+SOURCE $HIVE_HOME/scripts/metastore/upgrade/mysql/hive-schema-0.14.0.mysql.sql;
+CREATE USER 'hiveuser'@'%' IDENTIFIED BY 'hivepassword'; 
+GRANT all on *.* to 'hiveuser'@'%' identified by 'hivepassword';
+flush privileges;
+```
+
+* Edit `$HIVE_HOME/conf/hive-site.xml` (master only). 
+```
+cat > $HIVE_HOME/conf/hive-site.xml << EOF
+<configuration>
+   <property>
+      <name>fs.default.name</name>
+      <value>hdfs://spark0:54310</value>
+   </property>
+   <property>
+      <name>fs.defaultFS</name>
+      <value>hdfs://spark0:54310</value>
+   </property>
+   <property>
+      <name>mapred.job.tracker</name>
+      <value>NONE</value>
+   </property>
+   <property>
+      <name>mapreduce.framework.name</name>
+      <value>NONE</value>
+   </property>
+   <property>
+      <name>fs.hdfs.impl.disable.cache</name>
+      <value>true</value>
+   </property>
+   <property>
+      <name>javax.jdo.option.ConnectionURL</name>
+      <value>jdbc:mysql://spark0/metastore?createDatabaseIfNotExist=true</value>
+      <description>metadata is stored in a MySQL server</description>
+   </property>
+   <property>
+      <name>javax.jdo.option.ConnectionDriverName</name>
+      <value>com.mysql.jdbc.Driver</value>
+      <description>MySQL JDBC driver class</description>
+   </property>
+   <property>
+      <name>javax.jdo.option.ConnectionUserName</name>
+      <value>hive</value>
+      <description>user name for connecting to mysql server</description>
+   </property>
+   <property>
+      <name>javax.jdo.option.ConnectionPassword</name>
+      <value>hivepassword</value>
+      <description>password for connecting to mysql server</description>
+   </property>
+</configuration>
+EOF
+```
+
+Note that if you do not use MySQL to store "metastore", by default Hive uses Derby to host this metadata. Make sure you have Derby installed on your machine and configure `javax.jdo.option.ConnectionURL` property accordingly per your Derby installation.
+
+
 ## 3. Install Mesos
 ## 4. Install Spark
 
