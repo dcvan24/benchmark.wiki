@@ -238,7 +238,7 @@ $MESOS_HOME/build/bin/mesos-agent.sh --master=spark0:5050 --work_dir=/var/lib/me
 
 If you are working on VMs spawned on OpenStack with floating IPs, you may have trouble binding to the floating IPs assigned by OpenStack. The workaround is to create virtual NICs on the VMs and advertise the floating IPs when starting master and slaves.
 
-```
+```shell
 # assume the primary NIC is eth0
 # note: set netmask to 0.0.0.0 if the floating IP is public
 ifconfig eth0:0 <floating-ip-address> netmask 0.0.0.0
