@@ -153,7 +153,7 @@ flush privileges;
 ```
 
 * Edit `$HIVE_HOME/conf/hive-site.xml` (master only). 
-```
+```shell
 cat > $HIVE_HOME/conf/hive-site.xml << EOF
 <configuration>
    <property>
