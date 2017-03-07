@@ -202,7 +202,24 @@ EOF
 
 Note that if you do not use MySQL to store "metastore", by default Hive uses Derby to host this metadata. Make sure you have Derby installed on your machine and configure `javax.jdo.option.ConnectionURL` property accordingly per your Derby installation.
 
+## 3. Install Mesos (all nodes)
 
-## 3. Install Mesos
+* Download and install Mesos.
+```shell
+wget http://www.apache.org/dist/mesos/1.1.0/mesos-1.1.0.tar.gz -P /opt
+cd /opt
+tar zxvf mesos-1.1.0.tar.gz 
+mv mesos-1.1.0 mesos
+mkdir mesos/build
+cd mesos/build
+../configure 
+# adjust number of cores as per your hardware to accelerate the compiling process (which takes a long time using a single core)
+make -j4
+make -j4 check
+make install
+```
+
+You may see test failures related to Docker installation, which will not affect the use of Mesos to my experience.
+
 ## 4. Install Spark
 
