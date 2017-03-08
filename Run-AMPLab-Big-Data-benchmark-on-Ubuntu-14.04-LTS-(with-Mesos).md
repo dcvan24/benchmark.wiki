@@ -325,6 +325,12 @@ echo 'export PATH=$PATH:$SPARK_HOME/bin:$SPARK_HOME/sbin:$HADOOP_HOME/bin:$HADOO
 start-all.sh
 ```
 
+5.Validate the installation
+Mesos dashboard URL: `http://<master-ip-addr>:5050`
+Spark history server URL: `http://<master-ip-addr>:18080`
+Spark job tracking URL (only available when running jobs): `http://<master-ip-addr>:4040` 
+
+6.Troubleshooting
 
 
 
