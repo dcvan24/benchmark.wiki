@@ -132,7 +132,7 @@ source ~/.bashrc
 
 * Export `$HADOOP_HOME` in `$HIVE_HOME/conf/hive-env.sh` (master only).
 ```shell
-echo `export HADOOP_HOME=/opt/hadoop`
+echo `export HADOOP_HOME=/opt/hadoop` >> $HIVE_HOME/conf/hive-env.sh
 ```
 
 * Install MySQL to store "metastore", which contains metadata of Hive tables. This step is **optional but highly recommended** (master only).
