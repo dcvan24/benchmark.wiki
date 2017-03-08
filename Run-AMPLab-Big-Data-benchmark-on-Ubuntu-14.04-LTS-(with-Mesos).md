@@ -37,10 +37,10 @@ echo `export HADOOP_HOME=/opt/hadoop` >> ~/.bashrc
 source ~/.bashrc
 ```
 
-* Edit `$HADOOP_HOME/etc/hadoop/core.xml`. To fetch benchmark data from Amazon S3, you need to [acquire access key ID and secret access key from your AWS account](http://ampcamp.berkeley.edu/exercises-strata-conf-2013/launching-a-cluster.html), and fill them in `core.xml` and `~/.bashrc` (master only)
+* Edit `$HADOOP_HOME/etc/hadoop/core-site.xml`. To fetch benchmark data from Amazon S3, you need to [acquire access key ID and secret access key from your AWS account](http://ampcamp.berkeley.edu/exercises-strata-conf-2013/launching-a-cluster.html), and fill them in `core-site.xml` and `~/.bashrc` (master only)
 
 ```shell
-cat > $HADOOP_HOME/etc/hadoop/core.xml <<EOF
+cat > $HADOOP_HOME/etc/hadoop/core-site.xml <<EOF
 <configuration>
   <property>
     <name>hadoop.tmp.dir</name>
