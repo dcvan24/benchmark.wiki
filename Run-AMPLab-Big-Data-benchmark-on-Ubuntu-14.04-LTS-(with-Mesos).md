@@ -262,11 +262,69 @@ echo 'export SPARK_HOME=/opt/spark' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-* Edit `$SPARK_HOME/conf/spark-env.sh`
+**Note:** Spark needs to be installed at the same locations across master and slaves in this setup, otherwise executor backends may fail to start on slaves due to failing to locate relevant executables.
+
+* Edit `$SPARK_HOME/conf/spark-env.sh` (master only)
 ```shell
-cat >> $SPARK_HOME/conf/spark-env.sh <<EOF
+cat > $SPARK_HOME/conf/spark-env.sh <<EOF
+
+# cannot be omitted, otherwise Spark will complain about $JAVA_HOME not set
 export JAVA_HOME=/usr/lib/jvm/java-7-openjdk-amd64
+
+# adjust as per your hardware
+export SPARK_WORKER_CORES=8
+export SPARK_LOCAL_DIRS=/tmp/spark
+
+# add MySQL Java client driver to Spark's classpath so that Spark can interact with
+# "metastore" in MySQL. This variable is deprecated in Spark 2.1.0 and should be set 
+# in "spark-defaults.conf" instead 
+export SPARK_CLASSPATH=\$SPARK_CLASSPATH:/usr/share/java/mysql-connector-java-5.1.28.jar
+
+# add reference to Mesos Java library so that Spark can subscribe resources offered 
+# by Mesos
+export MESOS_NATIVE_JAVA_LIBRARY=/usr/local/lib/libmesos.so
+
 EOF
 ```
+
+* Edit `$SPARK_HOME/conf/spark-defaults.conf` (master only)
+```shell
+cat > $SPARK_HOME/conf/spark-defaults.conf <<EOF
+
+# enable logging application history
+spark.eventLog.enabled true
+spark.eventLog.dir hdfs://spark0:54310/log
+spark.history.fs.logDirectory hdfs://spark0:54310/log
+
+# place Spark SQL warehouse on a file system shared across slaves,
+# otherwise tasks may fail due to missing cached data
+spark.sql.warehouse.dir hdfs://spark0:54310/spark-warehouse
+
+# Mesos resource management specs
+spark.executor.memory 2g
+spark.executor.cores 1
+spark.mesos.executor.home /opt/spark
+
+EOF
+```
+
+* Specify slaves as we did for HDFS, so simply copy the `slaves` file from `$HADOOP_HOME` (master only)
+```shell
+cp $HADOOP_HOME/etc/hadoop/slaves $SPARK_HOME/conf
+```
+
+* Add executable paths to `$PATH`
+```shell
+echo 'export PATH=$PATH:$SPARK_HOME/bin:$SPARK_HOME/sbin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$HIVE_HOME/bin' > ~/.bashrc 
+```
+
+**Note:** Keep the order of directories as it is in this example. Spark and Hadoop have some executables overlapped in file name, among which the Hadoop counterparts are mostly deprecated. Putting Hadoop executable paths before Spark's will make Linux always execute those Hadoop commands when you attempting to run Spark counterparts.
+
+* Start Spark cluster
+```shell
+start-all.sh
+```
+
+
 
 
