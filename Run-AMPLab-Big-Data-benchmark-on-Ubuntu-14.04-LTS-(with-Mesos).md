@@ -33,7 +33,7 @@ wget http://apache.claz.org/hadoop/common/hadoop-2.7.3/hadoop-2.7.3.tar.gz -P /o
 cd /opt 
 tar zxvf hadoop-2.7.3.tar.gz
 mv hadoop-2.7.3 hadoop
-echo `export HADOOP_HOME=/opt/hadoop` >> ~/.bashrc
+echo 'export HADOOP_HOME=/opt/hadoop' >> ~/.bashrc
 source ~/.bashrc
 ```
 
@@ -132,7 +132,7 @@ source ~/.bashrc
 
 * Export `$HADOOP_HOME` in `$HIVE_HOME/conf/hive-env.sh` (master only).
 ```shell
-echo `export HADOOP_HOME=/opt/hadoop` >> $HIVE_HOME/conf/hive-env.sh
+echo 'export HADOOP_HOME=/opt/hadoop' >> $HIVE_HOME/conf/hive-env.sh
 ```
 
 * Install MySQL to store "metastore", which contains metadata of Hive tables. This step is **optional but highly recommended** (master only).
