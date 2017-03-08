@@ -327,7 +327,9 @@ start-all.sh
 
 ## 5.Validate the Installation
 Mesos dashboard URL: `http://<master-ip-addr>:5050`
+
 Spark history server URL: `http://<master-ip-addr>:18080`
+
 Spark job tracking URL (only available when running jobs): `http://<master-ip-addr>:4040` 
 
 ## 6.Troubleshooting
