@@ -108,7 +108,7 @@ EOF
 ```shell
 ssh-keygen -t rsa -N ''
 for i in $(cat $HADOOP_HOME/etc/hadoop/slaves);do
-  scp -r ~/.ssh/id_rsa.pub root@$i:~
+  scp -r ~/.ssh/id_rsa.pub root@$i:~/.ssh
 done
 ```
 
