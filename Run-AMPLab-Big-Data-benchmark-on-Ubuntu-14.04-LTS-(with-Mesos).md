@@ -252,3 +252,21 @@ $MESOS_HOME/build/bin/mesos-agent.sh --master=spark0:5050 --work_dir=/var/lib/me
 
 ## 4. Install Spark
 
+* Download and install Spark binary, and export `$SPARK_HOME` (all nodes)
+```shell
+wget http://d3kbcqa49mib13.cloudfront.net/spark-2.1.0-bin-hadoop2.7.tgz -P /opt
+cd /opt
+tar zxvf spark-2.1.0-bin-hadoop2.7.tgz 
+mv spark-2.1.0-bin-hadoop2.7 spark
+echo 'export SPARK_HOME=/opt/spark' >> ~/.bashrc
+source ~/.bashrc
+```
+
+* Edit `$SPARK_HOME/conf/spark-env.sh`
+```shell
+cat >> $SPARK_HOME/conf/spark-env.sh <<EOF
+export JAVA_HOME=/usr/lib/jvm/java-7-openjdk-amd64
+EOF
+```
+
+
