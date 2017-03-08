@@ -125,7 +125,7 @@ $HADOOP_HOME/sbin/start-dfs.sh
 wget http://apache.claz.org/hive/hive-2.1.1/apache-hive-2.1.1-bin.tar.gz -P /opt
 cd /opt 
 tar zxvf apache-hive-2.1.1-bin.tar.gz
-mv apache-hive-2.1.1-bin.tar.gz hive
+mv apache-hive-2.1.1-bin hive
 echo 'export HIVE_HOME=/opt/hive' >> ~/.bashrc
 source ~/.bashrc
 ```
