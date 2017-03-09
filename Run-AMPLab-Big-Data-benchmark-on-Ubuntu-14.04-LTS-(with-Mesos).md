@@ -315,7 +315,7 @@ cp $HADOOP_HOME/etc/hadoop/slaves $SPARK_HOME/conf
 
 * Add executable paths to `$PATH`
 ```shell
-echo 'export PATH=$PATH:$SPARK_HOME/bin:$SPARK_HOME/sbin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$HIVE_HOME/bin' > ~/.bashrc 
+echo 'export PATH=$PATH:$SPARK_HOME/bin:$SPARK_HOME/sbin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$HIVE_HOME/bin' >> ~/.bashrc 
 ```
 
 **Note:** Keep the order of directories as it is in this example. Spark and Hadoop have some executables overlapped in file name, among which the Hadoop counterparts are mostly deprecated. Putting Hadoop executable paths before Spark's will make Linux always execute those Hadoop commands when you attempting to run Spark counterparts.
