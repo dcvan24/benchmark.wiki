@@ -66,6 +66,10 @@ export AWS_ACCESS_KEY_ID=[AWS-ACCESS-KEY-ID]
 export ASW_SECRET_ACCESS_KEY=[AWS-SECRET-ACCESS-KEY]
 EOF
 ```
+* Export `JAVA_HOME` in `$HADOOP_HOME/etc/hadoop/hadoop-env.sh` (all nodes)
+```
+echo 'export JAVA_HOME=/usr/lib/jvm/java-7-openjdk-amd64' >> $HADOOP_HOME/etc/hadoop/hadoop-env.sh
+```
 
 * Edit `$HADOOP_HOME/etc/hadoop/hdfs-site.xml` (all nodes)
 ```shell
