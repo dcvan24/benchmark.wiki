@@ -261,6 +261,11 @@ $MESOS_HOME/build/bin/mesos-agent.sh --master=spark0:5050 --work_dir=/var/lib/me
 ```
 
 ## 4. Install Spark
+* Install Scala
+```shell
+wget http://downloads.lightbend.com/scala/2.11.7/scala-2.11.7.deb -P /opt
+dpkg -i /opt/scala-2.11.7.deb
+```
 
 * Download and install Spark binary, and export `$SPARK_HOME` (all nodes)
 ```shell
