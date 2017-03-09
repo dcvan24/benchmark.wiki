@@ -135,7 +135,7 @@ echo 'export HIVE_HOME=/opt/hive' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-* Export `$HADOOP_HOME` in `$HIVE_HOME/conf/hive-env.sh` (master only).
+* Export `$HADOOP_HOME` in `$HIVE_HOME/conf/hive-env.sh` (all nodes).
 ```shell
 echo 'export HADOOP_HOME=/opt/hadoop' >> $HIVE_HOME/conf/hive-env.sh
 ```
