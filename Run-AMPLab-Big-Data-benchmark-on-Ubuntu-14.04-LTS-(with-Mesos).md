@@ -156,7 +156,7 @@ Then log into MySQL to set up the account and database for "metastore".
 ```sql
 CREATE DATABASE metastore;
 USE metastore;
-SOURCE $HIVE_HOME/scripts/metastore/upgrade/mysql/hive-schema-0.14.0.mysql.sql;
+SOURCE $HIVE_HOME/scripts/metastore/upgrade/mysql/hive-schema-2.1.0.mysql.sql;
 CREATE USER 'hiveuser'@'%' IDENTIFIED BY 'hivepassword'; 
 GRANT all on *.* to 'hiveuser'@'%' identified by 'hivepassword';
 flush privileges;
