@@ -147,6 +147,11 @@ sed -i 's/127.0.0.1/0.0.0.0/g' /etc/mysql/my.cnf
 /etc/init.d/mysql restart
 ```
 
+* Install MySQL Java driver on slave nodes (slaves only)
+```shell
+apt-get install -y libmysql-java
+```
+
 Then log into MySQL to set up the account and database for "metastore".
 ```sql
 CREATE DATABASE metastore;
