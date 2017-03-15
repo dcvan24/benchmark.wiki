@@ -198,7 +198,7 @@ cat > $HIVE_HOME/conf/hive-site.xml << EOF
    </property>
    <property>
       <name>javax.jdo.option.ConnectionUserName</name>
-      <value>hive</value>
+      <value>hiveuser</value>
       <description>user name for connecting to mysql server</description>
    </property>
    <property>
