@@ -212,6 +212,11 @@ EOF
 
 Note that if you do not use MySQL to store "metastore", by default Hive uses Derby to host this metadata. Make sure you have Derby installed on your machine and configure `javax.jdo.option.ConnectionURL` property accordingly per your Derby installation.
 
+* Populate Hive configuration to Spark (master only)
+```shell
+cp $HIVE_HOME/conf/hive-site.xml $SPARK_HOME/conf
+```
+
 ## 3. Install Mesos (all nodes)
 
 * Download and install Mesos
