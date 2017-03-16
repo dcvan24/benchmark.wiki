@@ -320,6 +320,8 @@ spark.executor.memory 2g
 spark.executor.cores 1
 spark.mesos.executor.home /opt/spark
 
+# let driver program listen to global
+spark.driver.bindAddress 0.0.0.0
 EOF
 ```
 
