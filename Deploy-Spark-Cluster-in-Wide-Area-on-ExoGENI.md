@@ -249,6 +249,7 @@ mkdir -p /var/lib/mesos/slave
 $MESOS_HOME/build/bin/mesos-agent.sh --master=spark0:5050 --work_dir=/var/lib/mesos/slave
 ```
 
+```shell
 # on master
 $MESOS_HOME/build/bin/mesos-master.sh --ip=0.0.0.0 --work_dir=/var/lib/mesos/master --advertise_ip=<floating-ip-address>
 
@@ -339,19 +340,19 @@ source ~/.bashrc
 start-all.sh
 ```
 
-## 5. Forward packets between internal and public IPs
+* Forward packets between internal and public IPs
 ```shell
 iptables -t nat -d <internal-ip-address> -p tcp -j DNAT --to-destination <public-ip-address>
 ```
 
-## 6. Validate the Installation
+## 5. Validate the Installation
 Mesos dashboard URL: `http://<master-ip-addr>:5050`
 
 Spark history server URL: `http://<master-ip-addr>:18080`
 
 Spark job tracking URL (only available when running jobs): `http://<master-ip-addr>:4040` 
 
-## 7. Troubleshooting
+## 6. Troubleshooting
 
 
 
