@@ -8,13 +8,13 @@ apt-get install -y openjdk-7-jdk
 apt-get install -y build-essential python-dev libcurl4-nss-dev libsasl2-dev libsasl2-modules maven libapr1-dev     libsvn-dev
 ```
 
-* Edit `/etc/hosts` to map hostnames and IP addresses of nodes in the cluster accordingly. Here we assume a cluster with 3 nodes named `spark0`, `spark1` and `spark2`
+* Edit `/etc/hosts` to add nodes' IP addresses and hostnames. Note that the IP addresses are internal IPs assigned to `eth0` instead of public ones. 
 
 ```shell
 cat >> /etc/hosts <<EOF
-172.16.1.1 spark0
-172.16.1.2 spark1
-172.16.1.3 spark2
+10.103.0.1 spark0
+10.103.0.2 spark1
+10.103.0.3 spark2
 EOF
 ```
  
@@ -217,7 +217,7 @@ Note that if you do not use MySQL to store "metastore", by default Hive uses Der
 cp $HIVE_HOME/conf/hive-site.xml $SPARK_HOME/conf
 ```
 
-## 3. Install Mesos (all nodes)
+## 3. Install Mesos (all nodes, *TO BE UPDATED*)
 
 * Download and install Mesos
 ```shell
@@ -248,15 +248,6 @@ $MESOS_HOME/build/bin/mesos-master.sh --ip=0.0.0.0 --work_dir=/var/lib/mesos/mas
 mkdir -p /var/lib/mesos/slave
 $MESOS_HOME/build/bin/mesos-agent.sh --master=spark0:5050 --work_dir=/var/lib/mesos/slave
 ```
-
-* (Optional) For those who work with floating IPs
-
-If you are working on VMs on OpenStack, you may have trouble binding to the floating IPs assigned by OpenStack. The workaround is to create virtual NICs on the VMs and advertise the floating IPs when starting Mesos master and agents.
-
-```shell
-# assume the primary NIC is eth0
-# note: set netmask to 0.0.0.0 if the floating IP is public
-ifconfig eth0:0 <floating-ip-address> netmask 0.0.0.0
 
 # on master
 $MESOS_HOME/build/bin/mesos-master.sh --ip=0.0.0.0 --work_dir=/var/lib/mesos/master --advertise_ip=<floating-ip-address>
@@ -348,14 +339,19 @@ source ~/.bashrc
 start-all.sh
 ```
 
-## 5.Validate the Installation
+## 5. Forward packets between internal and public IPs
+```shell
+iptables -t nat -d <internal-ip-address> -p tcp -j DNAT --to-destination <public-ip-address>
+```
+
+## 6. Validate the Installation
 Mesos dashboard URL: `http://<master-ip-addr>:5050`
 
 Spark history server URL: `http://<master-ip-addr>:18080`
 
 Spark job tracking URL (only available when running jobs): `http://<master-ip-addr>:4040` 
 
-## 6.Troubleshooting
+## 7. Troubleshooting
 
 
 
