@@ -342,7 +342,7 @@ start-all.sh
 
 * Forward packets between internal and public IPs
 ```shell
-iptables -t nat -d <internal-ip-address> -p tcp -j DNAT --to-destination <public-ip-address>
+iptables -t nat -A OUTPUT -d <internal-ip-address> -p tcp -j DNAT --to-destination <public-ip-address>
 ```
 
 ## 5. Validate the Installation
